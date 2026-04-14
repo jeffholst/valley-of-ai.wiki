@@ -1,7 +1,3 @@
-> **Wiki candidate:** This file is intended to move to the [GitHub Wiki](https://github.com/jeffholst/valley-of-ai/wiki) as the **Git Workflow** page. Until then, the content lives here.
-
-# Git workflow
-
 ## Small changes
 
 ## 1. Make sure you’re on main and up to date
