@@ -1,7 +1,3 @@
-> **Wiki candidate:** This file is intended to move to the [GitHub Wiki](https://github.com/jeffholst/valley-of-ai/wiki) as the **Style Guide** page. Until then, the content lives here.
-
-# Valley of AI — Style Guide
-
 ## Overview
 
 This document defines the coding standards, conventions, and best practices for the Valley of AI project. All contributors must adhere to these guidelines to maintain code quality, consistency, and readability.
