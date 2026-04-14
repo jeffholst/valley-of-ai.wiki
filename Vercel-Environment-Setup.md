@@ -1,7 +1,3 @@
-> **Wiki candidate:** This file is intended to move to the [GitHub Wiki](https://github.com/jeffholst/valley-of-ai/wiki) as the **Vercel Environment Setup** page. Until then, the content lives here.
-
-# Vercel Environment Variables Setup Guide
-
 ## Quick Start
 
 Add these environment variables to your Vercel project **Settings → Environment Variables**:
