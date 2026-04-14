@@ -1,7 +1,3 @@
-> **Wiki candidate:** This file is intended to move to the [GitHub Wiki](https://github.com/jeffholst/valley-of-ai/wiki) as the **Testing Guide** page. Until then, the content lives here.
-
-# Testing Guide
-
 This document describes the testing framework and how to write tests for the Valley of AI project.
 
 ## Overview
