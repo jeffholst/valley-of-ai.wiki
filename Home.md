@@ -21,6 +21,9 @@ Here is a map of the treasures you'll find here:
 - **[Testing Guide](Testing-Guide.md)** 🧪 — Make sure things actually work before they go live!
 - **[How to Add a Versus Competition](How-to-Add-a-Versus-Competition.md)** ⚔️ — Create an epic AI showdown!
 
+## 🤝 Join the Community
+Want to chat with other AI explorers or get help? Come hang out with us on **[Discord](https://discord.gg/WpRrf7Zj)**! 💬🎉
+
 ---
 
 **Happy exploring!** 🏔️🤖✨
