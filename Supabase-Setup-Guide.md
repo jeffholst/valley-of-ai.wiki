@@ -24,6 +24,8 @@ brew install supabase/tap/supabase
 npm install -g supabase
 ```
 
+The `npm run db:*` scripts in this repo already use `npx supabase`, so a global install is optional if you only plan to use the project scripts.
+
 Authenticate with your Supabase account:
 
 ```bash

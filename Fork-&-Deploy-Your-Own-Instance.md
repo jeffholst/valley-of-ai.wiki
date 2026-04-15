@@ -142,6 +142,7 @@ If running your own nightly pipeline:
 
 - [ ] Update or replace the issue templates in `.github/ISSUE_TEMPLATE/` if needed
 - [ ] Update `.github/pull_request_template.md` if needed
+- [ ] Create the required workflow labels before enabling suggestion or improvement automation: [GitHub Labels Setup](GitHub-Labels-Setup.md)
 - [ ] Set GitHub repo Topics relevant to your project
 - [ ] Update the repo description on GitHub
 

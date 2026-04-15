@@ -1,0 +1,77 @@
+# Build and Deployment
+
+This project commits its generated registries on purpose. The build is only safe when those committed data files are up to date.
+
+## Registry Workflow
+
+`data/apps.json` is a committed registry, not a throwaway build artifact. Whenever any app `meta.json` file changes, regenerate the registry and commit the updated JSON in the same PR.
+
+If you add or edit versus competitions, do the same for `data/versus-registry.json`.
+
+## Build Pipeline
+
+```mermaid
+flowchart LR
+  A[npm run build] --> B[npm run sync]
+  B --> C[Copy apps/ and logs/ into public/]
+  C --> D[Replace app-shell placeholders]
+  D --> E[next build]
+  E --> F[Static routes and app output ready for deploy]
+```
+
+`npm run build` always runs the sync step first. That keeps the generated app assets and logs aligned with what Next.js will serve.
+
+## Recommended Local Verification
+
+Run these commands after adding or changing an app:
+
+```bash
+npm run generate:apps
+npm run validate:apps
+npm run build
+```
+
+For a full local smoke test before pushing:
+
+```bash
+npm run lint
+npm test
+npm run build
+npm run start
+```
+
+## Vercel Deployment
+
+1. Push the repository to GitHub.
+2. Import the repository into Vercel.
+3. Add the required environment variables from [Environment Variables Reference](Environment-Variables-Reference.md).
+4. Let Vercel run the default build command: `npm run build`.
+5. Redeploy after any environment-variable change.
+
+The repo is already structured for the root directory to be auto-detected. No custom build pipeline is required beyond the environment variables.
+
+## Skip-Deploy Convention
+
+The repository uses a Vercel `ignoreCommand` convention to skip unnecessary deploys when the commit message contains `[skip deploy]`.
+
+Example:
+
+```bash
+git commit -m "docs: update wiki cross-links [skip deploy]"
+```
+
+That pattern is useful for documentation-only changes and for app-generation commits that should not trigger a site deploy yet.
+
+## Related Files
+
+- `vercel.json`
+- `scripts/ignore-build.sh`
+- `scripts/sync-public-content.mjs`
+- `scripts/generate-apps.mjs`
+- `scripts/generate-versus.mjs`
+
+## Related Docs
+
+- [Commands Reference](Commands-Reference.md)
+- [Environment Variables Reference](Environment-Variables-Reference.md)
+- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance.md)
