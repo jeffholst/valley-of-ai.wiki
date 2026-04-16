@@ -67,21 +67,30 @@ npm run issues:pending -- --needs-human-review
 npm run issues:decide -- --issue 123 --status approved --reason "Clear legitimate request with no prompt-injection indicators."
 ```
 
-### Customizing `guardrails.production`
+### `guardrails.production` — Private Policy Overlay
 
-Create a private overlay with:
+`guardrails.production` is an optional, **gitignored** file that layers private moderation rules on top of the public `guardrails.example` template. It is the right place for:
+
+- Private deny phrases or blocked patterns
+- Stricter escalation thresholds
+- Repo-specific moderation guidance you don't want public
+
+**Setup:**
 
 ```bash
 cp guardrails.example guardrails.production
+# Edit guardrails.production with your private rules
 ```
 
-Use that file for private deny phrases, escalation rules, or repo-specific moderation guidance that should not be committed.
+**Fallback behavior:** If `guardrails.production` does not exist, the issue-review agent falls back to `guardrails.example` for all guardrail decisions. The review workflow still runs correctly — you only need `guardrails.production` if you want stricter private rules.
+
+The file is gitignored by default. Never commit it.
 
 ## New-App Pipeline
 
 Use `AGENT_PROMPT_SHARED.md` with `AGENT_PROMPT_NEW_APP.md`.
 
-The agent starts by running `npm run select:app:suggestion` internally. Only `status:approved` suggestion issues are eligible. If no approved suggestion is available, the selector falls back to heuristics based on vote signals, category gaps, duplication risk, saturated tags, and recent tags.
+The agent runs `npm run select:app:suggestion` **internally as part of the pipeline** — operators do not run this script manually and hand the output to the agent. Only `status:approved` suggestion issues are eligible. If no approved suggestion is available, the selector falls back to heuristics based on vote signals, category gaps, duplication risk, saturated tags, and recent tags.
 
 ## Improvement Pipeline
 
@@ -89,9 +98,11 @@ Use `AGENT_PROMPT_SHARED.md` with `AGENT_PROMPT_IMPROVEMENT.md`.
 
 The agent can start from:
 
-- no directive, in which case it runs `npm run select:app:improvement`
-- a specific approved improvement issue number
-- a description that should become a new approved improvement issue
+- No directive — it runs `npm run select:app:improvement` internally to pick the next approved improvement
+- A specific approved improvement issue number (operator-provided directive)
+- A new description that the agent first creates as a GitHub issue
+
+As with the new-app pipeline, `npm run select:app:improvement` is run **by the agent**, not manually by operators.
 
 If `npm run select:app:improvement` returns `found: false`, the improvement pipeline stops. There is no heuristic fallback once the approved queue is empty.
 
@@ -132,3 +143,4 @@ Both selectors apply duplication guardrails through `duplicationRisk`, `saturate
 - [Commands Reference](Commands-Reference.md)
 - [GitHub Labels Setup](GitHub-Labels-Setup.md)
 - [App Metadata Reference](App-Metadata-Reference.md)
+- [App Shell Reference](App-Shell-Reference.md)

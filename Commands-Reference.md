@@ -78,6 +78,8 @@ npm run agent -- new-app --issue 42
 npm run agent -- improve --issue 99
 ```
 
+> **Note:** These commands are entry points for AI agent sessions — they pass the relevant prompt files as context to the agent. They are not interactive CLI wizards. `select:app:suggestion` and `select:app:improvement` are run **by the agent** during the pipeline, not by operators in advance.
+
 ## Typical Workflows
 
 ### Add Or Update An App

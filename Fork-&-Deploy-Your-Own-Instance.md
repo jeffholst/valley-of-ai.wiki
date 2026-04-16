@@ -55,10 +55,10 @@ all flow from here automatically.
 
 ### Infrastructure (required)
 
-- [ ] `NEXT_PUBLIC_SUPABASE_URL` — from your Supabase project settings
-- [ ] `NEXT_PUBLIC_SUPABASE_ANON_KEY` — from your Supabase project settings
+- [ ] `SUPABASE_URL` — from your Supabase project settings (server-only, no `NEXT_PUBLIC_` prefix)
+- [ ] `SUPABASE_SECRET_KEY` — the **service role** key from your Supabase project settings (server-only, never expose to browser)
 - [ ] `GITHUB_REPO` — `your-github-username/your-repo-name`
-- [ ] `GITHUB_SUGGESTIONS_TOKEN` — a GitHub personal access token with `repo` scope
+- [ ] `GITHUB_SUGGESTIONS_TOKEN` — a fine-grained GitHub personal access token with **Issues: Read and Write** on the target repo
 
 ### Recommended
 
@@ -118,23 +118,38 @@ Files affected:
 
 ## Step 5 — Agent Prompts (if using the AI pipeline)
 
-The prompts under `docs/agent-prompts/` contain narrative copy specific to Valley of AI.
-If running your own nightly pipeline:
+The prompts under `docs/agent-prompts/` contain project-specific copy. If running your own nightly pipeline, update these four files:
 
-- [ ] `AGENT_PROMPT_SHARED.md` — update any references to the site name and domain
-- [ ] `AGENT_PROMPT_NEW_APP.md` — update project name in any example log messages
-- [ ] `AGENT_PROMPT_IMPROVEMENT.md` — verify the app URL pattern is correct for your domain
-- [ ] `AGENT_PROMPT_ISSUE_REVIEW.md` — review for any Valley-specific guardrail language
-- [ ] `guardrails.example` — adapt content policy language for your community
+- [ ] `docs/agent-prompts/AGENT_PROMPT_SHARED.md`
+  - Search for `Valley of AI`, `valleyofai.com`, `jeffholst/valley-of-ai` and replace with your site name, domain, and repo
+  - Update the GitHub repo reference in the logging section
+
+- [ ] `docs/agent-prompts/AGENT_PROMPT_NEW_APP.md`
+  - Update any example log messages that reference the project name
+  - Verify the `voa-app-id` path format matches your deployment
+
+- [ ] `docs/agent-prompts/AGENT_PROMPT_IMPROVEMENT.md`
+  - Verify the app detail URL pattern (`/apps/{appId}`) matches your routing
+
+- [ ] `docs/agent-prompts/AGENT_PROMPT_ISSUE_REVIEW.md`
+  - Review for Valley-specific guardrail language and update for your community
+
+- [ ] `guardrails.example` — adapt content policy defaults for your audience; this is the fallback when `guardrails.production` is absent
 
 ---
 
 ## Step 6 — Supabase Setup
 
 - [ ] Create a new Supabase project
-- [ ] Run the schema from `supabase/` (check for any migration files)
-- [ ] Add your Supabase URL and anon key to `.env` and Vercel env vars
-- [ ] Confirm RLS policies are set correctly for your use case
+- [ ] Link and apply the baseline migration:
+  ```bash
+  supabase link --project-ref <your-project-ref>
+  npm run db:push
+  ```
+- [ ] Add `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (service role key) to `.env` and Vercel env vars
+- [ ] Confirm the three tables exist: `app_votes`, `versus_votes`, `leaderboard_scores`
+
+See [Supabase Setup Guide](Supabase-Setup-Guide.md) and [Database Schema Reference](Database-Schema-Reference.md) for full details.
 
 ---
 
