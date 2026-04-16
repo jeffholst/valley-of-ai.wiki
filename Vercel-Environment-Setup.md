@@ -1,6 +1,6 @@
 # Vercel Environment Setup
 
-Use this guide to load the project's runtime configuration into Vercel. For the full variable table, file roles, and client/server split, see [Environment Variables Reference](Environment-Variables-Reference.md).
+Use this guide to load the project's runtime configuration into Vercel. For the full variable table, file roles, and client/server split, see [Environment Variables Reference](Environment-Variables-Reference).
 
 ## Required Variables
 
@@ -53,6 +53,6 @@ git push origin main
 
 ## Related Docs
 
-- [Environment Variables Reference](Environment-Variables-Reference.md)
-- [Supabase Setup Guide](Supabase-Setup-Guide.md)
-- [Stripe Setup Guide](Stripe-Setup-Guide.md)
+- [Environment Variables Reference](Environment-Variables-Reference)
+- [Supabase Setup Guide](Supabase-Setup-Guide)
+- [Stripe Setup Guide](Stripe-Setup-Guide)

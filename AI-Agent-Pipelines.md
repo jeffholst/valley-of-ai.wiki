@@ -140,7 +140,7 @@ Both selectors apply duplication guardrails through `duplicationRisk`, `saturate
 
 ## Related Docs
 
-- [Commands Reference](Commands-Reference.md)
-- [GitHub Labels Setup](GitHub-Labels-Setup.md)
-- [App Metadata Reference](App-Metadata-Reference.md)
-- [App Shell Reference](App-Shell-Reference.md)
+- [Commands Reference](Commands-Reference)
+- [GitHub Labels Setup](GitHub-Labels-Setup)
+- [App Metadata Reference](App-Metadata-Reference)
+- [App Shell Reference](App-Shell-Reference)

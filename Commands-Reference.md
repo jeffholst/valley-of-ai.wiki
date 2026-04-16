@@ -106,6 +106,6 @@ npm run db:push
 
 ## Related Docs
 
-- [Build and Deployment](Build-and-Deployment.md)
-- [AI Agent Pipelines](AI-Agent-Pipelines.md)
-- [Supabase Setup Guide](Supabase-Setup-Guide.md)
+- [Build and Deployment](Build-and-Deployment)
+- [AI Agent Pipelines](AI-Agent-Pipelines)
+- [Supabase Setup Guide](Supabase-Setup-Guide)

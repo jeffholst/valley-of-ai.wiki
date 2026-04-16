@@ -21,7 +21,7 @@ supabase link --project-ref <your-project-ref>
 npm run db:push
 ```
 
-See [Supabase Setup Guide](Supabase-Setup-Guide.md) for the full walkthrough.
+See [Supabase Setup Guide](Supabase-Setup-Guide) for the full walkthrough.
 
 ---
 
@@ -94,7 +94,7 @@ The `improvement` and `status:pending` labels must exist in the repository befor
 # See GitHub Labels Setup guide for the full command block
 ```
 
-See [GitHub Labels Setup](GitHub-Labels-Setup.md).
+See [GitHub Labels Setup](GitHub-Labels-Setup).
 
 ---
 
@@ -146,7 +146,7 @@ For local testing, use the Stripe CLI and copy the webhook signing secret it pri
 stripe listen --forward-to localhost:3000/api/stripe/webhook
 ```
 
-See [Stripe Setup Guide](Stripe-Setup-Guide.md) for the full local testing workflow.
+See [Stripe Setup Guide](Stripe-Setup-Guide) for the full local testing workflow.
 
 ---
 
@@ -230,9 +230,9 @@ If errors remain they must be fixed manually. The project enforces `0 warnings` 
 
 ## Related Docs
 
-- [Environment Variables Reference](Environment-Variables-Reference.md)
-- [Supabase Setup Guide](Supabase-Setup-Guide.md)
-- [Cloudflare Setup Guide](Cloudflare-Setup-Guide.md)
-- [Stripe Setup Guide](Stripe-Setup-Guide.md)
-- [GitHub Labels Setup](GitHub-Labels-Setup.md)
-- [API Routes Reference](API-Routes-Reference.md)
+- [Environment Variables Reference](Environment-Variables-Reference)
+- [Supabase Setup Guide](Supabase-Setup-Guide)
+- [Cloudflare Setup Guide](Cloudflare-Setup-Guide)
+- [Stripe Setup Guide](Stripe-Setup-Guide)
+- [GitHub Labels Setup](GitHub-Labels-Setup)
+- [API Routes Reference](API-Routes-Reference)

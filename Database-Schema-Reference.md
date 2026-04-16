@@ -123,7 +123,7 @@ npm run db:push
 
 `npm run db:push` runs `supabase db push`, which applies any unapplied migrations in `supabase/migrations/` in order.
 
-See [Supabase Setup Guide](Supabase-Setup-Guide.md) for the full walkthrough.
+See [Supabase Setup Guide](Supabase-Setup-Guide) for the full walkthrough.
 
 ---
 
@@ -143,6 +143,6 @@ Commit the migration file to version control so all environments stay in sync.
 
 ## Related Docs
 
-- [API Routes Reference](API-Routes-Reference.md)
-- [Supabase Setup Guide](Supabase-Setup-Guide.md)
-- [Environment Variables Reference](Environment-Variables-Reference.md)
+- [API Routes Reference](API-Routes-Reference)
+- [Supabase Setup Guide](Supabase-Setup-Guide)
+- [Environment Variables Reference](Environment-Variables-Reference)

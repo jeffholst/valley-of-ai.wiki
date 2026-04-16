@@ -374,8 +374,8 @@ All routes return JSON error objects on failure:
 
 ## Related Docs
 
-- [Database Schema Reference](Database-Schema-Reference.md)
-- [Environment Variables Reference](Environment-Variables-Reference.md)
-- [Supabase Setup Guide](Supabase-Setup-Guide.md)
-- [Cloudflare Setup Guide](Cloudflare-Setup-Guide.md)
-- [Stripe Setup Guide](Stripe-Setup-Guide.md)
+- [Database Schema Reference](Database-Schema-Reference)
+- [Environment Variables Reference](Environment-Variables-Reference)
+- [Supabase Setup Guide](Supabase-Setup-Guide)
+- [Cloudflare Setup Guide](Cloudflare-Setup-Guide)
+- [Stripe Setup Guide](Stripe-Setup-Guide)

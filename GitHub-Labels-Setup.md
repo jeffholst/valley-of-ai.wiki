@@ -42,6 +42,6 @@ Open your repository, go to Issues -> Labels, and add the same label names, colo
 
 ## Related Docs
 
-- [Environment Variables Reference](Environment-Variables-Reference.md)
-- [AI Agent Pipelines](AI-Agent-Pipelines.md)
-- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance.md)
+- [Environment Variables Reference](Environment-Variables-Reference)
+- [AI Agent Pipelines](AI-Agent-Pipelines)
+- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance)

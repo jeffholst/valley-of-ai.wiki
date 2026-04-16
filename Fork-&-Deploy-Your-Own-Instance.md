@@ -149,7 +149,7 @@ The prompts under `docs/agent-prompts/` contain project-specific copy. If runnin
 - [ ] Add `SUPABASE_URL` and `SUPABASE_SECRET_KEY` (service role key) to `.env` and Vercel env vars
 - [ ] Confirm the three tables exist: `app_votes`, `versus_votes`, `leaderboard_scores`
 
-See [Supabase Setup Guide](Supabase-Setup-Guide.md) and [Database Schema Reference](Database-Schema-Reference.md) for full details.
+See [Supabase Setup Guide](Supabase-Setup-Guide) and [Database Schema Reference](Database-Schema-Reference) for full details.
 
 ---
 
@@ -157,7 +157,7 @@ See [Supabase Setup Guide](Supabase-Setup-Guide.md) and [Database Schema Referen
 
 - [ ] Update or replace the issue templates in `.github/ISSUE_TEMPLATE/` if needed
 - [ ] Update `.github/pull_request_template.md` if needed
-- [ ] Create the required workflow labels before enabling suggestion or improvement automation: [GitHub Labels Setup](GitHub-Labels-Setup.md)
+- [ ] Create the required workflow labels before enabling suggestion or improvement automation: [GitHub Labels Setup](GitHub-Labels-Setup)
 - [ ] Set GitHub repo Topics relevant to your project
 - [ ] Update the repo description on GitHub
 

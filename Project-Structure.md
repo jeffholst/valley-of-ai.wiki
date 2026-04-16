@@ -157,6 +157,6 @@ valley-of-ai/
 
 ## Related Docs
 
-- [Commands Reference](Commands-Reference.md)
-- [Build and Deployment](Build-and-Deployment.md)
-- [AI Agent Pipelines](AI-Agent-Pipelines.md)
+- [Commands Reference](Commands-Reference)
+- [Build and Deployment](Build-and-Deployment)
+- [AI Agent Pipelines](AI-Agent-Pipelines)

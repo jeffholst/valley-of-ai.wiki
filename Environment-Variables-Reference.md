@@ -54,7 +54,7 @@ Omitting either variable causes all vote, score, and versus endpoints to return 
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Client | For production | Site key used to render the Turnstile widget in the leaderboard, suggestions, and improvements forms |
 | `TURNSTILE_SECRET_KEY` | Server | For production | Used server-side to verify the token the widget produces. Must match the site key's secret in the Cloudflare dashboard. |
 
-Turnstile is automatically skipped when `NODE_ENV === 'development'`. See [Cloudflare Setup Guide](Cloudflare-Setup-Guide.md).
+Turnstile is automatically skipped when `NODE_ENV === 'development'`. See [Cloudflare Setup Guide](Cloudflare-Setup-Guide).
 
 ---
 
@@ -112,7 +112,7 @@ All social link variables are optional. Omitting one simply hides that icon from
 | `STRIPE_SECRET_KEY` | Server | For payments | Stripe secret key used to create checkout sessions |
 | `STRIPE_WEBHOOK_SECRET` | Server | For payments | Webhook signing secret for verifying Stripe events |
 
-Omitting Stripe variables disables the tip/donation flow. The rest of the app functions normally. See [Stripe Setup Guide](Stripe-Setup-Guide.md).
+Omitting Stripe variables disables the tip/donation flow. The rest of the app functions normally. See [Stripe Setup Guide](Stripe-Setup-Guide).
 
 ---
 
@@ -143,8 +143,8 @@ Variables injected into `apps/` HTML (the `__PLACEHOLDER__` tokens) are replaced
 
 ## Related Docs
 
-- [Vercel Environment Setup](Vercel-Environment-Setup.md)
-- [Supabase Setup Guide](Supabase-Setup-Guide.md)
-- [Cloudflare Setup Guide](Cloudflare-Setup-Guide.md)
-- [Stripe Setup Guide](Stripe-Setup-Guide.md)
-- [Build and Deployment](Build-and-Deployment.md)
+- [Vercel Environment Setup](Vercel-Environment-Setup)
+- [Supabase Setup Guide](Supabase-Setup-Guide)
+- [Cloudflare Setup Guide](Cloudflare-Setup-Guide)
+- [Stripe Setup Guide](Stripe-Setup-Guide)
+- [Build and Deployment](Build-and-Deployment)

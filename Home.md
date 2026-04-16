@@ -4,33 +4,33 @@ Welcome to the documentation hub for Valley of AI. Use this index when you need 
 
 ## Setup & Deployment
 
-- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance.md) — end-to-end self-hosting checklist
-- [Vercel Environment Setup](Vercel-Environment-Setup.md) — production environment-variable setup for Vercel
-- [Environment Variables Reference](Environment-Variables-Reference.md) — full variable table, client/server split, and file roles
-- [Supabase Setup Guide](Supabase-Setup-Guide.md) — database setup, linking, and migrations
-- [Cloudflare Setup Guide](Cloudflare-Setup-Guide.md) — Turnstile and related Cloudflare configuration
-- [Stripe Setup Guide](Stripe-Setup-Guide.md) — Stripe account, webhook, and testing setup
-- [GitHub Labels Setup](GitHub-Labels-Setup.md) — required issue labels for the automation workflows
-- [Build and Deployment](Build-and-Deployment.md) — committed registries, build flow, sync pipeline, and skip-deploy rules
-- [Troubleshooting](Troubleshooting.md) — common failure modes and fixes across Supabase, Turnstile, GitHub, Stripe, and builds
+- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance) — end-to-end self-hosting checklist
+- [Vercel Environment Setup](Vercel-Environment-Setup) — production environment-variable setup for Vercel
+- [Environment Variables Reference](Environment-Variables-Reference) — full variable table, client/server split, and file roles
+- [Supabase Setup Guide](Supabase-Setup-Guide) — database setup, linking, and migrations
+- [Cloudflare Setup Guide](Cloudflare-Setup-Guide) — Turnstile and related Cloudflare configuration
+- [Stripe Setup Guide](Stripe-Setup-Guide) — Stripe account, webhook, and testing setup
+- [GitHub Labels Setup](GitHub-Labels-Setup) — required issue labels for the automation workflows
+- [Build and Deployment](Build-and-Deployment) — committed registries, build flow, sync pipeline, and skip-deploy rules
+- [Troubleshooting](Troubleshooting) — common failure modes and fixes across Supabase, Turnstile, GitHub, Stripe, and builds
 
 ## Contribution & Workflow
 
-- [Git Workflow](Git-Workflow.md) — branching and collaboration conventions
-- [Style Guide](Style-Guide.md) — coding and formatting standards
-- [Testing Guide](Testing-Guide.md) — Jest and React Testing Library guidance
-- [Responsive Validation](Responsive-Validation.md) — Playwright-based layout checks across mobile, tablet, and desktop
-- [How to Add a Versus Competition](How-to-Add-a-Versus-Competition.md) — add or update model-comparison matchups
+- [Git Workflow](Git-Workflow) — branching and collaboration conventions
+- [Style Guide](Style-Guide) — coding and formatting standards
+- [Testing Guide](Testing-Guide) — Jest and React Testing Library guidance
+- [Responsive Validation](Responsive-Validation) — Playwright-based layout checks across mobile, tablet, and desktop
+- [How to Add a Versus Competition](How-to-Add-a-Versus-Competition) — add or update model-comparison matchups
 
 ## Architecture & Reference
 
-- [Commands Reference](Commands-Reference.md) — complete npm script inventory with examples
-- [Project Structure](Project-Structure.md) — annotated repository layout
-- [AI Agent Pipelines](AI-Agent-Pipelines.md) — review, new-app, and improvement workflow details
-- [App Metadata Reference](App-Metadata-Reference.md) — `meta.json` schema and field notes
-- [App Shell Reference](App-Shell-Reference.md) — shared shell, global APIs (`voaShare`, `voaLeaderboard`), and placeholder replacement
-- [API Routes Reference](API-Routes-Reference.md) — all 9 API endpoints with inputs, validation, auth, and response shapes
-- [Database Schema Reference](Database-Schema-Reference.md) — Supabase tables, columns, indexes, RLS policies, and security model
+- [Commands Reference](Commands-Reference) — complete npm script inventory with examples
+- [Project Structure](Project-Structure) — annotated repository layout
+- [AI Agent Pipelines](AI-Agent-Pipelines) — review, new-app, and improvement workflow details
+- [App Metadata Reference](App-Metadata-Reference) — `meta.json` schema and field notes
+- [App Shell Reference](App-Shell-Reference) — shared shell, global APIs (`voaShare`, `voaLeaderboard`), and placeholder replacement
+- [API Routes Reference](API-Routes-Reference) — all 9 API endpoints with inputs, validation, auth, and response shapes
+- [Database Schema Reference](Database-Schema-Reference) — Supabase tables, columns, indexes, RLS policies, and security model
 
 ## Community
 

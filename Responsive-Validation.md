@@ -121,6 +121,6 @@ Some canvas-based apps intentionally fill the full viewport and may trigger a fa
 
 ## Related Docs
 
-- [Build and Deployment](Build-and-Deployment.md)
-- [Commands Reference](Commands-Reference.md)
-- [App Shell Reference](App-Shell-Reference.md)
+- [Build and Deployment](Build-and-Deployment)
+- [Commands Reference](Commands-Reference)
+- [App Shell Reference](App-Shell-Reference)

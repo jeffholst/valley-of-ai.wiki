@@ -101,8 +101,8 @@ After changing `maxScore`, always run `npm run generate:apps` and commit the upd
 
 ## Related Docs
 
-- [AI Agent Pipelines](AI-Agent-Pipelines.md)
-- [App Shell Reference](App-Shell-Reference.md)
-- [API Routes Reference](API-Routes-Reference.md)
-- [Build and Deployment](Build-and-Deployment.md)
-- [Commands Reference](Commands-Reference.md)
+- [AI Agent Pipelines](AI-Agent-Pipelines)
+- [App Shell Reference](App-Shell-Reference)
+- [API Routes Reference](API-Routes-Reference)
+- [Build and Deployment](Build-and-Deployment)
+- [Commands Reference](Commands-Reference)

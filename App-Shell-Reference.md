@@ -218,7 +218,7 @@ The shell uses prefixed localStorage keys to avoid collisions when multiple inst
 
 ## Related Docs
 
-- [Build and Deployment](Build-and-Deployment.md)
-- [Environment Variables Reference](Environment-Variables-Reference.md)
-- [App Metadata Reference](App-Metadata-Reference.md)
-- [API Routes Reference](API-Routes-Reference.md)
+- [Build and Deployment](Build-and-Deployment)
+- [Environment Variables Reference](Environment-Variables-Reference)
+- [App Metadata Reference](App-Metadata-Reference)
+- [API Routes Reference](API-Routes-Reference)

@@ -44,7 +44,7 @@ npm run start
 
 1. Push the repository to GitHub.
 2. Import the repository into Vercel.
-3. Add the required environment variables from [Environment Variables Reference](Environment-Variables-Reference.md).
+3. Add the required environment variables from [Environment Variables Reference](Environment-Variables-Reference).
 4. Let Vercel run the default build command: `npm run build`.
 5. Redeploy after any environment-variable change.
 
@@ -109,7 +109,7 @@ If an environment variable is unset (empty string), the placeholder is replaced 
 
 ## Related Docs
 
-- [Commands Reference](Commands-Reference.md)
-- [Environment Variables Reference](Environment-Variables-Reference.md)
-- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance.md)
-- [App Shell Reference](App-Shell-Reference.md)
+- [Commands Reference](Commands-Reference)
+- [Environment Variables Reference](Environment-Variables-Reference)
+- [Fork & Deploy Your Own Instance](Fork-&-Deploy-Your-Own-Instance)
+- [App Shell Reference](App-Shell-Reference)
