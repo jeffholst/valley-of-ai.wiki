@@ -4,19 +4,19 @@ This FAQ explains how to add, remove, rename, and validate app categories with t
 
 ## What is the source of truth for categories?
 
-Use [docs/json-schema/meta.json](../docs/json-schema/meta.json). The enum at properties.category.enum is canonical.
+Use [schemas/meta.json](../schemas/meta.json). The enum at properties.category.enum is canonical.
 
 ## Which files are derived from that source?
 
 These files are synchronized from the canonical enum:
 
-- [docs/json-schema/versus.json](../docs/json-schema/versus.json)
+- [schemas/versus.json](../schemas/versus.json)
 - [.github/ISSUE_TEMPLATE/app_suggestion.yml](../.github/ISSUE_TEMPLATE/app_suggestion.yml)
 - [docs/agent-prompts/AGENT_PROMPT_SHARED.md](../docs/agent-prompts/AGENT_PROMPT_SHARED.md)
 
 ## How do I change categories safely?
 
-1. Edit category values in [docs/json-schema/meta.json](../docs/json-schema/meta.json).
+1. Edit category values in [schemas/meta.json](../schemas/meta.json).
 2. Run npm run sync:categories.
 3. Run npm run validate:apps.
 
@@ -28,7 +28,7 @@ It reads the canonical category enum and rewrites all derived locations so they 
 
 ## What does npm run validate:apps check for categories?
 
-It now verifies that all category lists in schemas, prompt docs, and issue templates are in sync with [docs/json-schema/meta.json](../docs/json-schema/meta.json). If anything drifts, validation fails with an instruction to run npm run sync:categories.
+It now verifies that all category lists in schemas, prompt docs, and issue templates are in sync with [schemas/meta.json](../schemas/meta.json). If anything drifts, validation fails with an instruction to run npm run sync:categories.
 
 ## Why did the suggestion form category list change?
 
@@ -36,7 +36,7 @@ The suggestion form now mirrors the canonical enum exactly. If a value appears i
 
 ## Should category order matter?
 
-Yes. The sync and validation flow treats order as intentional to avoid churn and ambiguity. Keep the canonical order in [docs/json-schema/meta.json](../docs/json-schema/meta.json).
+Yes. The sync and validation flow treats order as intentional to avoid churn and ambiguity. Keep the canonical order in [schemas/meta.json](../schemas/meta.json).
 
 ## Do gallery filters need manual updates when categories change?
 

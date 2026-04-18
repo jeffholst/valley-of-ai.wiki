@@ -29,7 +29,7 @@ This page expands the compact command table in the README. Use it when you need 
 | --- | --- | --- |
 | `npm run generate:apps` | Rebuilds the committed `data/apps.json` registry from `apps/*/meta.json`. | Any time app metadata changes. |
 | `npm run generate:versus` | Rebuilds `data/versus-registry.json` from `data/versus.json` and `data/apps.json`. | After editing versus competitions. |
-| `npm run sync:categories` | Syncs all category copies (issue template, versus schema, agent prompt docs) from the canonical enum in `docs/json-schema/meta.json`. | After changing allowed categories. |
+| `npm run sync:categories` | Syncs all category copies (issue template, versus schema, agent prompt docs) from the canonical enum in `schemas/meta.json`. | After changing allowed categories. |
 | `npm run validate:apps` | Validates app HTML contracts, metadata schema, and registry synchronization. | Before merging app additions or updates. |
 | `npm run validate:responsive` | Runs the full responsive validation pass across the app set. | Broader release validation. |
 | `npm run validate:responsive:sample` | Runs the responsive validator against a limited sample of apps. | Fast local spot-checks. |

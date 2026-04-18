@@ -44,7 +44,7 @@ This is the hand-authored source of truth. Add a new object to the array:
 | `category`  | One of: `Games`, `Productivity`, `Utilities`, `Design`, `Education`, `Entertainment`, `Visualizations` |
 | `entries`   | 2-8 objects, each with an `appId` matching an entry in `data/apps.json`                                |
 
-The JSON schema is at `docs/json-schema/versus.json` for reference.
+The JSON schema is at `schemas/versus.json` for reference.
 
 ### 3. Generate the Enriched Registry
 

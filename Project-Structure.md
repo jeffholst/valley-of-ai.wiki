@@ -69,13 +69,12 @@ valley-of-ai/
 │   ├── apps.json                # Generated app registry from app metadata
 │   ├── versus.json              # Hand-authored versus competition definitions
 │   └── versus-registry.json     # Generated enriched versus registry
-├── docs/                        # Internal planning docs, prompts, and schemas
+├── docs/                        # Internal planning docs and agent prompts
 │   ├── agent-prompts/           # AI agent prompt files read at runtime
 │   │   ├── AGENT_PROMPT_SHARED.md
 │   │   ├── AGENT_PROMPT_ISSUE_REVIEW.md
 │   │   ├── AGENT_PROMPT_NEW_APP.md
 │   │   └── AGENT_PROMPT_IMPROVEMENT.md
-│   ├── json-schema/             # JSON schema definitions for validation
 │   └── plans/                   # Internal implementation plans
 ├── hooks/                       # Reusable client-side hooks
 │   ├── useFocusTrap.js          # Focus management for modals and drawers
@@ -97,6 +96,9 @@ valley-of-ai/
 │   ├── logs/                    # Synced copy of JSONL logs
 │   ├── CNAME                    # Optional custom-domain file
 │   └── valley-hero.svg          # Hero asset used by the site and README
+├── schemas/                     # JSON schema definitions loaded by validation scripts
+│   ├── meta.json                # App metadata schema (also canonical category enum)
+│   └── versus.json              # Versus competition schema
 ├── scripts/                     # CLI scripts for generation, validation, and automation
 │   ├── agent.mjs                # Entry point for launching agent pipelines
 │   ├── apps-registry.mjs        # Registry helpers
