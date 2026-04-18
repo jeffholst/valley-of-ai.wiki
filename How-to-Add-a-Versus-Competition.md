@@ -41,7 +41,7 @@ This is the hand-authored source of truth. Add a new object to the array:
 | `title`     | 5-100 characters                                                                                       |
 | `prompt`    | 20-2000 characters, the exact shared prompt                                                            |
 | `createdAt` | ISO 8601 UTC timestamp                                                                                 |
-| `category`  | One of: `Games`, `Productivity`, `Utilities`, `Design`, `Education`, `Entertainment`, `Visualizations` |
+| `category`  | One of: `Games`, `Productivity`, `Utilities`, `Design`, `Education`, `Entertainment`, `Visualizations`, `Icebreakers` |
 | `entries`   | 2-8 objects, each with an `appId` matching an entry in `data/apps.json`                                |
 
 The JSON schema is at `schemas/versus.json` for reference.
