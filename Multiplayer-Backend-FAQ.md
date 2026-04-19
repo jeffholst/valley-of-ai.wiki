@@ -19,7 +19,7 @@ No app-specific API routes, tables, or migrations are required. **Do not add any
 | Read / patch session | [app/api/multiplayer/sessions/[code]/route.js](../app/api/multiplayer/sessions/[code]/route.js) | `GET` public snapshot · `PATCH` moderator-authorized JSONB patch |
 | Join session | [app/api/multiplayer/sessions/[code]/players/route.js](../app/api/multiplayer/sessions/[code]/players/route.js) | `POST` — any visitor adds themselves as a player |
 | Reusable join page | [app/join/[code]/page.jsx](../app/join/[code]/page.jsx) | Renders a name form, POSTs the player, redirects into the app with hash params |
-| Code generator | [lib/firebase/sessionCodes.js](../lib/firebase/sessionCodes.js) | 6-character, unambiguous alphabet (`A-HJ-NP-Z2-9`) |
+| Code generator | [lib/multiplayer/sessionCodes.js](../lib/multiplayer/sessionCodes.js) | 6-character, unambiguous alphabet (`A-HJ-NP-Z2-9`) |
 
 ## What does the `multiplayer_sessions` row look like?
 
@@ -53,7 +53,7 @@ The moderator's browser issues `POST /api/multiplayer/sessions` with:
 }
 ```
 
-Generate `code` with `generateSessionCode()` from [lib/firebase/sessionCodes.js](../lib/firebase/sessionCodes.js). If the server returns `409 Code already exists`, retry with a new code. On `201`, persist the `moderatorId` in `localStorage` so a refresh reconnects as the moderator.
+Generate `code` with `generateSessionCode()` from [lib/multiplayer/sessionCodes.js](../lib/multiplayer/sessionCodes.js). If the server returns `409 Code already exists`, retry with a new code. On `201`, persist the `moderatorId` in `localStorage` so a refresh reconnects as the moderator.
 
 ## How do players join?
 
@@ -142,7 +142,7 @@ If your app needs per-player auth, long-lived accounts, or cross-session history
 
 ## Reference implementation
 
-[apps/2026/04/18/team-taboo/index.html](../apps/2026/04/18/team-taboo/index.html) is the canonical consumer. It shows the full flow: moderator create → share `/join/<code>` link → players join → moderator starts round → timed play → summary → end. Its client-side code wraps the four endpoints in a small `get/set/update/onValue` shim so the rest of the app reads like a Firebase app.
+[apps/2026/04/18/team-taboo/index.html](../apps/2026/04/18/team-taboo/index.html) is the canonical consumer. It shows the full flow: moderator create → share `/join/<code>` link → players join → moderator starts round → timed play → summary → end. Its client-side code wraps the four endpoints in a small `get/set/update/onValue` shim that polls on an interval, keeping the rest of the app synchronous-looking.
 
 ## Related docs
 
