@@ -26,6 +26,7 @@ Welcome to the documentation hub for Valley of AI. Use this index when you need 
 
 - [Commands Reference](Commands-Reference) — complete npm script inventory with examples
 - [Category Maintenance FAQ](Category-Maintenance-FAQ) — single-source category workflow, sync, and validation
+- [Multiplayer Backend FAQ](Multiplayer-Backend-FAQ) — shared session backend usable by any app that needs host-led multiplayer
 - [Project Structure](Project-Structure) — annotated repository layout
 - [AI Agent Pipelines](AI-Agent-Pipelines) — review, new-app, and improvement workflow details
 - [App Metadata Reference](App-Metadata-Reference) — `meta.json` schema and field notes
