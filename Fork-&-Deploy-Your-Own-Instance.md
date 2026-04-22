@@ -102,8 +102,7 @@ Files affected:
 
 - [ ] `README.md` — badges, clone URL, links, featured apps table
 - [ ] `docs/VERCEL_ENV_SETUP.md`
-- [ ] `docs/agent-prompts/AGENT_PROMPT_IMPROVEMENT.md`
-- [ ] `docs/agent-prompts/archive/single_prompt.md` (if keeping the archive)
+- [ ] `pipelines/prompts/improve.md`
 
 ---
 
@@ -118,20 +117,20 @@ Files affected:
 
 ## Step 5 — Agent Prompts (if using the AI pipeline)
 
-The prompts under `docs/agent-prompts/` contain project-specific copy. If running your own nightly pipeline, update these four files:
+The prompts under `pipelines/prompts/` contain project-specific copy. If running your own nightly pipeline, update these four files:
 
-- [ ] `docs/agent-prompts/AGENT_PROMPT_SHARED.md`
+- [ ] `pipelines/prompts/shared.md`
   - Search for `Valley of AI`, `valleyofai.com`, `jeffholst/valley-of-ai` and replace with your site name, domain, and repo
   - Update the GitHub repo reference in the logging section
 
-- [ ] `docs/agent-prompts/AGENT_PROMPT_NEW_APP.md`
+- [ ] `pipelines/prompts/new-app.md`
   - Update any example log messages that reference the project name
   - Verify the `voa-app-id` path format matches your deployment
 
-- [ ] `docs/agent-prompts/AGENT_PROMPT_IMPROVEMENT.md`
+- [ ] `pipelines/prompts/improve.md`
   - Verify the app detail URL pattern (`/apps/{appId}`) matches your routing
 
-- [ ] `docs/agent-prompts/AGENT_PROMPT_ISSUE_REVIEW.md`
+- [ ] `pipelines/prompts/review.md`
   - Review for Valley-specific guardrail language and update for your community
 
 - [ ] `guardrails.example` — adapt content policy defaults for your audience; this is the fallback when `guardrails.production` is absent

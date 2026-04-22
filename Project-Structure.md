@@ -69,12 +69,7 @@ valley-of-ai/
 │   ├── apps.json                # Generated app registry from app metadata
 │   ├── versus.json              # Hand-authored versus competition definitions
 │   └── versus-registry.json     # Generated enriched versus registry
-├── docs/                        # Internal planning docs and agent prompts
-│   ├── agent-prompts/           # AI agent prompt files read at runtime
-│   │   ├── AGENT_PROMPT_SHARED.md
-│   │   ├── AGENT_PROMPT_ISSUE_REVIEW.md
-│   │   ├── AGENT_PROMPT_NEW_APP.md
-│   │   └── AGENT_PROMPT_IMPROVEMENT.md
+├── docs/                        # Internal planning docs
 │   └── plans/                   # Internal implementation plans
 ├── hooks/                       # Reusable client-side hooks
 │   ├── useFocusTrap.js          # Focus management for modals and drawers
@@ -91,6 +86,12 @@ valley-of-ai/
 │   └── turnstile.js             # Turnstile verification helpers
 ├── logs/                        # Daily pipeline logs in JSONL format
 │   └── YYYY/MM/DD.jsonl         # One central file per day
+├── pipelines/                   # Runtime pipeline configuration
+│   └── prompts/                 # AI agent prompt files read at runtime
+│       ├── shared.md
+│       ├── review.md
+│       ├── new-app.md
+│       └── improve.md
 ├── public/                      # Static public assets served by Next.js
 │   ├── apps/                    # Synced copy of generated apps
 │   ├── logs/                    # Synced copy of JSONL logs

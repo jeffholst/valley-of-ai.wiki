@@ -12,7 +12,7 @@ These files are synchronized from the canonical enum:
 
 - [schemas/versus.json](../schemas/versus.json)
 - [.github/ISSUE_TEMPLATE/app_suggestion.yml](../.github/ISSUE_TEMPLATE/app_suggestion.yml)
-- [docs/agent-prompts/AGENT_PROMPT_SHARED.md](../docs/agent-prompts/AGENT_PROMPT_SHARED.md)
+- [pipelines/prompts/shared.md](../pipelines/prompts/shared.md)
 
 ## How do I change categories safely?
 

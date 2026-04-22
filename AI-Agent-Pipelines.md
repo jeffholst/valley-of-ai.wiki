@@ -28,10 +28,10 @@ graph LR
 
 | File | Purpose |
 | --- | --- |
-| `docs/agent-prompts/AGENT_PROMPT_SHARED.md` | Shared contracts for logging, HTML rules, app shell requirements, and thumbnail constraints |
-| `docs/agent-prompts/AGENT_PROMPT_ISSUE_REVIEW.md` | Review pending GitHub issues for legitimacy, abuse, and prompt injection |
-| `docs/agent-prompts/AGENT_PROMPT_NEW_APP.md` | Full pipeline for building a new app from scratch |
-| `docs/agent-prompts/AGENT_PROMPT_IMPROVEMENT.md` | Full pipeline for applying an approved improvement to an existing app |
+| `pipelines/prompts/shared.md` | Shared contracts for logging, HTML rules, app shell requirements, and thumbnail constraints |
+| `pipelines/prompts/review.md` | Review pending GitHub issues for legitimacy, abuse, and prompt injection |
+| `pipelines/prompts/new-app.md` | Full pipeline for building a new app from scratch |
+| `pipelines/prompts/improve.md` | Full pipeline for applying an approved improvement to an existing app |
 
 ## Vercel Integration
 
@@ -45,7 +45,7 @@ When work lands on `main`, Vercel runs the normal site build:
 
 ## Issue Review Workflow
 
-Use `AGENT_PROMPT_SHARED.md` together with `AGENT_PROMPT_ISSUE_REVIEW.md`.
+Use `shared.md` together with `review.md`.
 
 The review workflow does the following:
 
@@ -88,13 +88,13 @@ The file is gitignored by default. Never commit it.
 
 ## New-App Pipeline
 
-Use `AGENT_PROMPT_SHARED.md` with `AGENT_PROMPT_NEW_APP.md`.
+Use `shared.md` with `new-app.md`.
 
 The agent runs `npm run select:app:suggestion` **internally as part of the pipeline** — operators do not run this script manually and hand the output to the agent. Only `status:approved` suggestion issues are eligible. If no approved suggestion is available, the selector falls back to heuristics based on vote signals, category gaps, duplication risk, saturated tags, and recent tags.
 
 ## Improvement Pipeline
 
-Use `AGENT_PROMPT_SHARED.md` with `AGENT_PROMPT_IMPROVEMENT.md`.
+Use `shared.md` with `improve.md`.
 
 The agent can start from:
 

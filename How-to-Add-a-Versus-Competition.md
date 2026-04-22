@@ -14,7 +14,7 @@ A versus competition is a head-to-head comparison where multiple AI models build
 
 ### 1. Build the Competing Apps
 
-Each app goes through the standard new-app pipeline (`docs/agent-prompts/AGENT_PROMPT_NEW_APP.md`). The only special requirement is that every competing app receives the **same prompt**.
+Each app goes through the standard new-app pipeline (`pipelines/prompts/new-app.md`). The only special requirement is that every competing app receives the **same prompt**.
 
 Run the prompt through each model/agent you want to compare. Once all apps are merged to `main` and appear in `data/apps.json`, you can proceed.
 

@@ -81,7 +81,7 @@ Every generated app ships with a `meta.json` file. This metadata feeds the galle
 
 `improvements` is an append-only history of all approved improvements applied after the original build.
 
-**It is populated automatically** by the improvement pipeline (`AGENT_PROMPT_IMPROVEMENT.md`) — the AI agent adds a new entry after implementing a change. You do not need to edit this array manually during a normal improvement run.
+**It is populated automatically** by the improvement pipeline (`pipelines/prompts/improve.md`) — the AI agent adds a new entry after implementing a change. You do not need to edit this array manually during a normal improvement run.
 
 Manual edits are valid (e.g. to correct a typo or backfill a missing entry), but the entry must conform to the schema: `issueNumber`, `issueUrl`, `description`, `requestor`, `implementedAt` (ISO 8601), `agentName`, and `llmModel` are all required.
 
