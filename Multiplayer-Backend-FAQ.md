@@ -4,7 +4,7 @@ Valley of AI ships a **shared, app-agnostic multiplayer backend** that any stati
 
 ## Is the multiplayer backend reusable across apps?
 
-Yes. There is one Supabase table, one RPC, four API routes, and one reusable join page — all generic. An app only needs to pass its `appId`, `appName`, and `appPath` at session creation, and read/write its own game state inside opaque JSONB columns.
+Yes. There is one Supabase table, one RPC, six shared API routes (plus status), and one reusable join page — all generic. An app only needs to pass its `appId`, `appName`, and `appPath` at session creation, and read/write its own game state inside opaque JSONB columns.
 
 No app-specific API routes, tables, or migrations are required. **Do not add any.**
 
@@ -18,6 +18,8 @@ No app-specific API routes, tables, or migrations are required. **Do not add any
 | Create session | [app/api/multiplayer/sessions/route.js](../app/api/multiplayer/sessions/route.js) | `POST` — moderator creates a session |
 | Read / patch session | [app/api/multiplayer/sessions/[code]/route.js](../app/api/multiplayer/sessions/[code]/route.js) | `GET` public snapshot · `PATCH` moderator-authorized JSONB patch |
 | Join session | [app/api/multiplayer/sessions/[code]/players/route.js](../app/api/multiplayer/sessions/[code]/players/route.js) | `POST` — any visitor adds themselves as a player |
+| Player answer/response submit | [app/api/multiplayer/sessions/[code]/answers/route.js](../app/api/multiplayer/sessions/[code]/answers/route.js) | `POST` — player submits response/answer for supported shared modes |
+| Player action patch | [app/api/multiplayer/sessions/[code]/players/[playerId]/route.js](../app/api/multiplayer/sessions/[code]/players/[playerId]/route.js) | `PATCH` — player action endpoint (`submitStatements`, `vote`, `requestHint`) |
 | Reusable join page | [app/join/[code]/page.jsx](../app/join/[code]/page.jsx) | Renders a name form, POSTs the player, redirects into the app with hash params |
 | Code generator | [lib/multiplayer/sessionCodes.js](../lib/multiplayer/sessionCodes.js) | 6-character, unambiguous alphabet (`A-HJ-NP-Z2-9`) |
 
@@ -84,11 +86,26 @@ Patch keys are slash-delimited paths rooted at `settings`, `game`, or `players`.
 
 Valid `status` transitions: `lobby`, `playing`, `ended` (any other value is ignored).
 
+## How do players submit gameplay actions?
+
+Use the shared player endpoints instead of inventing app-specific routes:
+
+- `POST /api/multiplayer/sessions/:code/answers` with `{ playerId, guess }`
+  - Used by shared answer/response flows.
+  - Returns structured acceptance state (`accepted`, `alreadySubmitted`, `reason`).
+- `PATCH /api/multiplayer/sessions/:code/players/:playerId` with `{ action, ...payload }`
+  - Supported actions currently include:
+    - `submitStatements` (three statements + lie index)
+    - `vote` (round-scoped choice)
+    - `requestHint` (quiz-vote mode)
+
+These are intentionally scoped player-write endpoints. Canonical session/game transitions still go through moderator `PATCH /sessions/:code`.
+
 ## How is authorization enforced?
 
 There is no per-user authentication. Authorization is by shared secrets:
 
-- **Code** — knowing the session code grants read access (`GET`) and the ability to join as a player (`POST .../players`). Treat codes as semi-private; don't publish them outside your game room.
+- **Code** — knowing the session code grants read access (`GET`) and access to player-facing writes (`POST .../players`, `POST .../answers`, `PATCH .../players/:playerId`). Treat codes as semi-private; don't publish them outside your game room.
 - **`moderatorId`** — the moderator secret returned at create time. Every `PATCH` must include it and the server rejects mismatches with `403`. Keep it in localStorage and never expose it in the URL.
 - **Service role** — all API routes talk to Supabase via `SUPABASE_SECRET_KEY`. There is no public-read RLS policy on `multiplayer_sessions`; the browser cannot reach the table directly.
 
@@ -142,7 +159,7 @@ If your app needs per-player auth, long-lived accounts, or cross-session history
 
 ## Reference implementation
 
-[apps/2026/04/18/team-taboo/index.html](../apps/2026/04/18/team-taboo/index.html) is the canonical consumer. It shows the full flow: moderator create → share `/join/<code>` link → players join → moderator starts round → timed play → summary → end. Its client-side code wraps the four endpoints in a small `get/set/update/onValue` shim that polls on an interval, keeping the rest of the app synchronous-looking.
+[apps/2026/04/18/team-taboo/index.html](../apps/2026/04/18/team-taboo/index.html) is the canonical consumer. It shows the full flow: moderator create → share `/join/<code>` link → players join → moderator starts round → timed play → summary → end. Its client-side code wraps the core session endpoints in a small `get/set/update/onValue` shim that polls on an interval, keeping the rest of the app synchronous-looking.
 
 ## Related docs
 
