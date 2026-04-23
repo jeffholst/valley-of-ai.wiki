@@ -175,7 +175,10 @@ The player name was flagged by the profanity filter (`bad-words` module). The pl
 
 **Leaderboard button doesn't appear in the header**
 
-The leaderboard button only appears when the app's `meta.json` has `maxScore` set to a positive integer **and** `data/apps.json` has been regenerated. Run `npm run generate:apps` and restart the dev server.
+The leaderboard button appears when the app is detected as leaderboard-enabled (`meta.json.leaderboard === true`). If it is missing:
+1. Confirm the app actually uses leaderboard submission/show logic in `index.html` (for example `window.voaLeaderboard.submit(...)`)
+2. Run `npm run generate:apps` to sync the `leaderboard` flag into `meta.json` and `data/apps.json`
+3. Reload the app (or restart dev server if needed)
 
 ---
 

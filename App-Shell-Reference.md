@@ -19,7 +19,7 @@ apps/shared/shell-config.json   ← placeholders replaced at build time by sync-
 When `app-shell.js` loads, it:
 
 1. Reads configuration from `shell-config.json` and the page's `<meta>` tags
-2. Injects a **header** with: home link, theme toggle button, "Learn" link, "Improve" button, leaderboard button (if `maxScore` is set), and vote buttons
+2. Injects a **header** with: home link, theme toggle button, "Learn" link, "Improve" button, leaderboard button (when leaderboard support is enabled for the app), and vote buttons
 3. Injects a **footer** with social links (GitHub, X, Facebook, Instagram, Discord)
 4. Applies the saved theme (`localStorage` key `theme`) or falls back to the system preference
 5. Exposes global APIs on `window` for apps to call
@@ -151,12 +151,23 @@ if (window.voaLeaderboard) {
 ```
 
 **Prerequisites:**
-- The app's `meta.json` must have `"maxScore"` set to a positive integer
+- The app's `meta.json` should have `"leaderboard": true` (synced automatically by `npm run generate:apps` based on `index.html` leaderboard usage)
 - The app must be in a production environment with Supabase and Turnstile configured
 
 The modal asks the player for their name, verifies with Cloudflare Turnstile (in production), submits the score to `/api/scores`, and displays the updated top-10 leaderboard.
 
 **Always guard with `if (window.voaLeaderboard)`** — the object is only present when the shell has fully loaded.
+
+### Leaderboard Button Visibility
+
+The shell decides whether to show the 🏆 header button in this order:
+
+1. `<html data-voa-has-leaderboard="true|false">` override, if present
+2. `<meta name="voa-app-leaderboard" content="true|false">` override, if present
+3. The app's sibling `meta.json` `leaderboard` boolean
+4. Legacy fallback: inline script detection of `window.voaLeaderboard.submit(...)`/`.show(...)`
+
+`maxScore` still controls score validation in `POST /api/scores`, but it no longer controls whether the header trophy button appears.
 
 #### `.show()`
 

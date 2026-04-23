@@ -13,11 +13,12 @@ Every generated app ships with a `meta.json` file. This metadata feeds the galle
   "tags": ["game", "memory", "animation"],
   "thumbnail": "thumbnail.svg",
   "homepagePath": "index.html",
-  "inputMode": "mouse",
+  "inputMode": "responsive",
   "createdAt": "2026-03-06T21:30:00Z",
   "status": "active",
   "visible": true,
   "allowImprovements": true,
+  "leaderboard": true,
   "maxScore": 999999,
   "suggestion": {
     "issueNumber": 42,
@@ -65,6 +66,7 @@ Every generated app ships with a `meta.json` file. This metadata feeds the galle
 | `status` | Current app status in the registry |
 | `visible` | Optional flag that hides the app from the gallery when set to `false` |
 | `allowImprovements` | Optional flag that locks new improvement submissions when set to `false` |
+| `leaderboard` | Whether the app supports leaderboard UI/features in the shared shell |
 | `maxScore` | Optional score ceiling used by the leaderboard API for games |
 | `suggestion` | Optional record of the GitHub issue that led to the app |
 | `generation` | Agent, model, timing, token, and note metadata for the build run |
@@ -76,6 +78,7 @@ Every generated app ships with a `meta.json` file. This metadata feeds the galle
 - `suggestion` is only present when the app came from a community issue.
 - `visible` defaults to `true`; use `false` to hide an app without deleting it.
 - `allowImprovements` defaults to `true`; use `false` to lock the app from new improvement requests.
+- `leaderboard` defaults to `false` in schema, then is auto-synced by `npm run generate:apps` by scanning each app's `index.html`.
 
 ## The `improvements` Array
 
@@ -95,9 +98,15 @@ The `requestor` field is a display string. By convention it is the GitHub userna
 2. Run `npm run generate:apps` — this copies `maxScore` into `data/apps.json`
 3. `POST /api/scores` reads `appEntry.maxScore` from `apps.json` at request time and rejects any submission where `score > maxScore` with a `400` error
 
-Without `maxScore`, the API accepts any non-negative integer score. The leaderboard header button in the app shell only appears when `maxScore` is present in `apps.json`.
+Without `maxScore`, the API accepts any non-negative integer score.
 
 After changing `maxScore`, always run `npm run generate:apps` and commit the updated `data/apps.json`.
+
+## The `leaderboard` Field
+
+`leaderboard` controls leaderboard capability presentation in shared surfaces (for example, whether the app-shell 🏆 header button appears).
+
+You generally should not hand-edit this field. The source of truth is leaderboard usage in `index.html`, and `npm run generate:apps` syncs `meta.json` + `data/apps.json` accordingly.
 
 ## Related Docs
 

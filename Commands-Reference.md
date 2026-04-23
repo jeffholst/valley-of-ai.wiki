@@ -27,7 +27,7 @@ This page expands the compact command table in the README. Use it when you need 
 
 | Command | What It Does | When To Use It |
 | --- | --- | --- |
-| `npm run generate:apps` | Rebuilds the committed `data/apps.json` registry from `apps/*/meta.json`. | Any time app metadata changes. |
+| `npm run generate:apps` | Syncs leaderboard capability into each primary app `meta.json` (from `index.html` usage) and rebuilds committed `data/apps.json`. | Any time app metadata changes or leaderboard usage changes in app HTML. |
 | `npm run generate:versus` | Rebuilds `data/versus-registry.json` from `data/versus.json` and `data/apps.json`. | After editing versus competitions. |
 | `npm run sync:categories` | Syncs all category copies (issue template, versus schema, agent prompt docs) from the canonical enum in `schemas/meta.json`. | After changing allowed categories. |
 | `npm run validate:apps` | Validates app HTML contracts, metadata schema, and registry synchronization. | Before merging app additions or updates. |
