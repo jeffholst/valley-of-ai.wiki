@@ -10,6 +10,7 @@ These labels drive the issue review and app-selection workflows. Create them onc
 | `improvement` | `#3b82f6` | User-submitted app improvement request |
 | `status:pending` | `#f59e0b` | Awaiting maintainer or agent review |
 | `status:approved` | `#10b981` | Cleared for agent processing |
+| `status:in-progress` | `#0ea5e9` | Actively being worked on by an agent pipeline run |
 | `status:rejected` | `#ef4444` | Reviewed and not selected |
 | `status:needs-human-review` | `#f97316` | Automation stopped and requires a human decision |
 | `status:implemented` | `#6b7280` | Suggestion or improvement has been completed |
@@ -30,6 +31,7 @@ gh label create "suggestion"                --description "User-submitted app su
 gh label create "improvement"               --description "User-submitted app improvement request"            --color "3b82f6"
 gh label create "status:pending"            --description "Awaiting maintainer review"                        --color "f59e0b"
 gh label create "status:approved"           --description "Approved for agent processing"                     --color "10b981"
+gh label create "status:in-progress"        --description "Actively being worked on by an agent pipeline run" --color "0ea5e9"
 gh label create "status:rejected"           --description "Not selected for implementation"                   --color "ef4444"
 gh label create "status:needs-human-review" --description "Requires human review before any final decision"   --color "f97316"
 gh label create "status:implemented"        --description "App has been generated or improvement applied"     --color "6b7280"
