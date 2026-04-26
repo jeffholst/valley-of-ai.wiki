@@ -4,7 +4,7 @@ Valley of AI ships a **shared, app-agnostic multiplayer backend** that any stati
 
 ## Is the multiplayer backend reusable across apps?
 
-Yes. There is one Supabase table, one RPC, six shared API routes (plus status), and one reusable join page — all generic. An app only needs to pass its `appId`, `appName`, and `appPath` at session creation, and read/write its own game state inside opaque JSONB columns.
+Yes. There is one Supabase table, two RPCs, six shared API routes (plus status), and one reusable join page — all generic. An app only needs to pass its `appId`, `appName`, and `appPath` at session creation, and read/write its own game state inside opaque JSONB columns.
 
 No app-specific API routes, tables, or migrations are required. **Do not add any.**
 
@@ -14,6 +14,7 @@ No app-specific API routes, tables, or migrations are required. **Do not add any
 | --- | --- | --- |
 | Session table | [supabase/migrations/20260418213000_multiplayer_sessions.sql](../supabase/migrations/20260418213000_multiplayer_sessions.sql) | One row per game |
 | Atomic player-join RPC | [supabase/migrations/20260419120000_multiplayer_sessions_fixes.sql](../supabase/migrations/20260419120000_multiplayer_sessions_fixes.sql) | `add_multiplayer_player(code, playerId, player)` — merges a single player into `players` in one statement |
+| Atomic vote-recording RPC | [supabase/migrations/20260425220000_record_session_vote.sql](../supabase/migrations/20260425220000_record_session_vote.sql) | `record_session_vote(code, playerId, votedFor, round)` — `SELECT … FOR UPDATE` + JSONB `\|\|` merge so concurrent votes are never clobbered (quiz-vote mode only) |
 | Status probe | [app/api/multiplayer/status/route.js](../app/api/multiplayer/status/route.js) | `GET` — tells clients whether the site is Supabase-configured |
 | Create session | [app/api/multiplayer/sessions/route.js](../app/api/multiplayer/sessions/route.js) | `POST` — moderator creates a session |
 | Read / patch session | [app/api/multiplayer/sessions/[code]/route.js](../app/api/multiplayer/sessions/[code]/route.js) | `GET` public snapshot · `PATCH` moderator-authorized JSONB patch |
@@ -101,6 +102,31 @@ Use the shared player endpoints instead of inventing app-specific routes:
 
 These are intentionally scoped player-write endpoints. Canonical session/game transitions still go through moderator `PATCH /sessions/:code`.
 
+## What is quiz-vote mode and when should I use it?
+
+Quiz-vote mode is the shared answers-endpoint variant designed for icebreaker games where every player submits a response simultaneously (voting, open-ended answers, topic guesses). Set `game/mode: 'quiz-vote'` at game start.
+
+The `POST /sessions/:code/answers` endpoint dispatches on `game.stage`:
+
+| `game.stage` | Behavior |
+| --- | --- |
+| `'vote'` | Calls `record_session_vote` RPC — concurrent-safe; pass the voted-for `playerId` as `guess` |
+| `'answer'` or anything else | Non-atomic read-modify-write — safe for turn-based phases (one writer at a time) |
+
+Both paths store the result at `game.responses[playerId]` and track idempotency via `player.voteRound` + `player.lastAnswer`. The endpoint uses `game.roundIndex` as the per-player idempotency key — increment it when transitioning between phases to reset the guard.
+
+**Clear `game.responses` between phases.** The field is reused each phase. If you don't clear it on transition, players will appear "already submitted" at the start of the next phase because their `lastAnswer` still matches the current `roundIndex`.
+
+Recommended `roundIndex` convention to avoid collisions across three phases per logical round:
+
+```
+answer phase:      roundIndex = logicalRound * 3
+vote phase:        roundIndex = logicalRound * 3 + 1
+topic-guess phase: roundIndex = logicalRound * 3 + 2
+```
+
+**Timer support:** store `game.timerEndsAt` as a UTC millisecond timestamp (`Date.now() + durationMs`). The answers endpoint enforces it for non-answer stages. Clients compute remaining time from the polled snapshot: `Math.max(0, Math.ceil((endsAt - Date.now()) / 1000))`.
+
 ## How is authorization enforced?
 
 There is no per-user authentication. Authorization is by shared secrets:
@@ -157,9 +183,11 @@ If your app needs per-player auth, long-lived accounts, or cross-session history
 - Do not assume realtime push — always poll.
 - Do not hand-roll session codes. Use `generateSessionCode()` so codes stay unambiguous in chat.
 
-## Reference implementation
+## Reference implementations
 
-[apps/2026/04/18/team-taboo/index.html](../apps/2026/04/18/team-taboo/index.html) is the canonical consumer. It shows the full flow: moderator create → share `/join/<code>` link → players join → moderator starts round → timed play → summary → end. Its client-side code wraps the core session endpoints in a small `get/set/update/onValue` shim that polls on an interval, keeping the rest of the app synchronous-looking.
+**[apps/2026/04/18/team-taboo/index.html](../apps/2026/04/18/team-taboo/index.html)** — team-based, timer-driven. Shows the full flow: moderator create → share `/join/<code>` link → players join → moderator starts round → timed play → summary → end. Wraps the core session endpoints in a small `get/set/update/onValue` shim that polls on an interval, keeping the rest of the app synchronous-looking.
+
+**[apps/2026/04/24/impostor-question/index.html](../apps/2026/04/24/impostor-question/index.html)** — quiz-vote mode, hidden-role icebreaker. Shows `game.mode: 'quiz-vote'` with three sequential phases per round (answer → vote → topic-guess), `roundIndex` multiplied to avoid cross-phase collisions, and a `window.open()` popup for screen-share-safe moderator topic reveal with `postMessage` auto-sync.
 
 ## Related docs
 
