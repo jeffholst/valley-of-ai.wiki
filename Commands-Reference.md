@@ -110,3 +110,4 @@ npm run db:push
 - [Build and Deployment](Build-and-Deployment)
 - [AI Agent Pipelines](AI-Agent-Pipelines)
 - [Supabase Setup Guide](Supabase-Setup-Guide)
+- [How to Remove or Hide an App](How-to-Remove-or-Hide-an-App)

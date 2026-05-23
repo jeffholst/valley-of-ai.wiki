@@ -115,3 +115,4 @@ You generally should not hand-edit this field. The source of truth is leaderboar
 - [API Routes Reference](API-Routes-Reference)
 - [Build and Deployment](Build-and-Deployment)
 - [Commands Reference](Commands-Reference)
+- [How to Remove or Hide an App](How-to-Remove-or-Hide-an-App)
