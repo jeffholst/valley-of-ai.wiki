@@ -9,6 +9,7 @@ AI-generated app gallery. Work through the sections in order.
 
 - Your own domain name
 - A GitHub account and repo for your fork
+- Node.js 20+ for local development, validation, and builds
 - A Vercel account (or other Next.js-compatible host)
 - A Supabase project (for voting)
 - Cloudflare Turnstile keys (for the suggestion form bot protection)
@@ -164,7 +165,7 @@ See [Supabase Setup Guide](Supabase-Setup-Guide) and [Database Schema Reference]
 
 ## Step 8 — Final Verification
 
-- [ ] Run `npm install` and `npm run dev` — confirm the site loads with your branding
+- [ ] Confirm Node.js 20+ is active locally, then run `npm install` and `npm run dev` — confirm the site loads with your branding
 - [ ] Run `npm run lint` — must pass with 0 warnings
 - [ ] Run `npm test` — all tests should pass
 - [ ] Run `npm run build` — confirm production build succeeds
