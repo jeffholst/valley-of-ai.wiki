@@ -116,6 +116,19 @@ Omitting Stripe variables disables the tip/donation flow. The rest of the app fu
 
 ---
 
+### Giscus (blog comments)
+
+| Variable | Side | Required | Purpose |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_GISCUS_REPO` | Client | For blog comments | Repository in `owner/repo-name` format |
+| `NEXT_PUBLIC_GISCUS_REPO_ID` | Client | For blog comments | Repository ID from giscus.app (e.g. `R_kg...`) |
+| `NEXT_PUBLIC_GISCUS_CATEGORY` | Client | For blog comments | Discussion category name (default: `Blog Comments`) |
+| `NEXT_PUBLIC_GISCUS_CATEGORY_ID` | Client | For blog comments | Category ID from giscus.app (e.g. `DIC_...`) |
+
+Omitting these variables shows a "Comments coming soon" placeholder on blog post pages. See [Blog Reference](Blog-Reference) for setup steps.
+
+---
+
 ## Minimum Viable Local Setup
 
 To run the dev server with the gallery working but without payments or bot protection:

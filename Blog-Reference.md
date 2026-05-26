@@ -127,14 +127,16 @@ Comments use [Giscus](https://giscus.app), which maps each post to a GitHub Disc
 2. Install the [Giscus GitHub App](https://github.com/apps/giscus) on the repository.
 3. Visit [giscus.app](https://giscus.app), select this repository, and create a "Blog Comments" discussion category.
 4. Copy the generated `data-repo-id` and `data-category-id` values.
-5. Open `components/GiscusComments.jsx` and fill in the two constants:
+5. Add all four values to `.env`:
 
-```js
-const GISCUS_REPO_ID = 'R_...';       // from giscus.app
-const GISCUS_CATEGORY_ID = 'DIC_...'; // from giscus.app
+```env
+NEXT_PUBLIC_GISCUS_REPO=owner/repo-name
+NEXT_PUBLIC_GISCUS_REPO_ID=R_...
+NEXT_PUBLIC_GISCUS_CATEGORY=Blog Comments
+NEXT_PUBLIC_GISCUS_CATEGORY_ID=DIC_...
 ```
 
-Once both values are set the placeholder disappears and live comment threads appear on every post page.
+Once all four variables are set the placeholder disappears and live comment threads appear on every post page. See [Environment Variables Reference](Environment-Variables-Reference) for the full variable list.
 
 ---
 
