@@ -31,8 +31,9 @@ Welcome to the documentation hub for Valley of AI. Use this index when you need 
 - [AI Agent Pipelines](AI-Agent-Pipelines) — review, new-app, and improvement workflow details
 - [App Metadata Reference](App-Metadata-Reference) — `meta.json` schema and field notes
 - [App Shell Reference](App-Shell-Reference) — shared shell, global APIs (`voaShare`, `voaLeaderboard`), and placeholder replacement
-- [API Routes Reference](API-Routes-Reference) — all 9 API endpoints with inputs, validation, auth, and response shapes
+- [API Routes Reference](API-Routes-Reference) — all API endpoints with inputs, validation, auth, and response shapes
 - [Database Schema Reference](Database-Schema-Reference) — Supabase tables, columns, indexes, RLS policies, and security model
+- [Blog Reference](Blog-Reference) — The Experiment Log: post format, frontmatter schema, authors, scripts, and Giscus setup
 
 ## Community
 

@@ -17,11 +17,16 @@ valley-of-ai/
 │   │   ├── improve/             # Improvement submission endpoints
 │   │   ├── leaderboard/         # Score submission and leaderboard reads
 │   │   ├── logs/                # Log viewing endpoints
+│   │   ├── post-reactions/      # Blog post emoji reaction GET + POST
 │   │   ├── scores/              # Game score moderation / scoring helpers
 │   │   ├── stripe/              # Checkout and webhook handlers
 │   │   ├── suggest/             # Suggestion submission endpoints
 │   │   └── versus/              # Versus voting endpoints
 │   ├── apps/                    # App detail routes
+│   ├── blog/                    # Blog routes
+│   │   ├── page.jsx             # Blog listing page (/blog)
+│   │   ├── [slug]/page.jsx      # Individual post page (/blog/[slug])
+│   │   └── feed.xml/route.js    # RSS 2.0 feed (/blog/feed.xml)
 │   ├── improve/                 # Improvement form pages
 │   ├── leaderboard/             # Shared leaderboard UI route
 │   ├── logs/                    # Log browser UI route
@@ -40,15 +45,19 @@ valley-of-ai/
 ├── components/                  # Reusable React UI pieces
 │   ├── AppCard.jsx              # Gallery card for a single app
 │   ├── AppLog.jsx               # Log viewer and grouping UI
+│   ├── BlogIndex.jsx            # Client-side blog listing with Fuse.js search and filters
+│   ├── BlogPostCard.jsx         # Card component for a single blog post
 │   ├── DonateModal.jsx          # Stripe donation entry point
 │   ├── GalleryFilters.jsx       # Search, sort, and category filtering
 │   ├── GalleryGrid.jsx          # Main gallery grid layout
 │   ├── GalleryPagination.jsx    # Paginated gallery navigation
+│   ├── GiscusComments.jsx       # GitHub Discussions-backed comments widget
 │   ├── Header.jsx               # Main navigation and entry points
 │   ├── LayoutShell.jsx          # Site-wide page shell
 │   ├── OptionsDrawer.jsx        # Drawer UI for filters and controls
 │   ├── PaymentSuccessModal.jsx  # Donation success feedback
 │   ├── PterodactylSky.jsx       # Decorative homepage animation
+│   ├── ReactionBar.jsx          # Emoji reaction buttons for blog posts (Supabase-backed)
 │   ├── ShareButton.jsx          # Share helpers for app and versus pages
 │   ├── SubmissionSuccessModal.jsx # Suggest/improve confirmation UI
 │   ├── ThemeToggle.jsx          # Theme switching control
@@ -65,8 +74,12 @@ valley-of-ai/
 │   ├── coverage-final.json      # Raw coverage JSON
 │   ├── clover.xml               # CI-friendly coverage format
 │   └── lcov.info                # LCOV report
+├── content/                     # Markdown content for the blog
+│   └── posts/                   # One .md file per post with YAML frontmatter
 ├── data/                        # Committed registries and versus source data
 │   ├── apps.json                # Generated app registry from app metadata
+│   ├── authors.json             # Blog author definitions (id, name, type, avatar)
+│   ├── posts.json               # Generated blog post registry from content/posts/
 │   ├── versus.json              # Hand-authored versus competition definitions
 │   └── versus-registry.json     # Generated enriched versus registry
 ├── docs/                        # Internal planning docs
@@ -105,11 +118,13 @@ valley-of-ai/
 │   ├── apps-registry.mjs        # Registry helpers
 │   ├── copy-logs-to-apps.mjs    # Copies central logs into app folders when needed
 │   ├── generate-apps.mjs        # Builds data/apps.json from app metadata
+│   ├── generate-posts.mjs       # Builds data/posts.json from content/posts/ frontmatter
 │   ├── generate-versus.mjs      # Builds data/versus-registry.json
 │   ├── ignore-build.sh          # Vercel ignoreCommand helper
 │   ├── logger.mjs               # Structured logging CLI
 │   ├── sync-public-content.mjs  # Syncs apps/logs into public output
 │   ├── validate-apps.mjs        # Validates app HTML and metadata contracts
+│   ├── validate-posts.mjs       # Validates blog post frontmatter and registry sync
 │   ├── validate-responsive.mjs  # Responsive browser validation
 │   ├── versus-registry.mjs      # Shared versus-registry helpers
 │   └── issues/                  # GitHub issue workflow scripts

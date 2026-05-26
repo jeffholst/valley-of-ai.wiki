@@ -29,6 +29,8 @@ This page expands the compact command table in the README. Use it when you need 
 | --- | --- | --- |
 | `npm run generate:apps` | Syncs leaderboard capability into each primary app `meta.json` (from `index.html` usage) and rebuilds committed `data/apps.json`. | Any time app metadata changes or leaderboard usage changes in app HTML. |
 | `npm run generate:versus` | Rebuilds `data/versus-registry.json` from `data/versus.json` and `data/apps.json`. | After editing versus competitions. |
+| `npm run generate:posts` | Rebuilds `data/posts.json` from `content/posts/*.md` frontmatter. | After adding or editing any blog post file. |
+| `npm run validate:posts` | Checks all posts for required frontmatter fields, valid author/category values, slug uniqueness, and `data/posts.json` sync. | Before merging blog post additions or updates. |
 | `npm run sync:categories` | Syncs all category copies (issue template, versus schema, agent prompt docs) from the canonical enum in `schemas/meta.json`. | After changing allowed categories. |
 | `npm run validate:apps` | Validates app HTML contracts, metadata schema, and registry synchronization. | Before merging app additions or updates. |
 | `npm run validate:responsive` | Runs the full responsive validation pass across the app set. | Broader release validation. |

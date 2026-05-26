@@ -12,6 +12,8 @@ All API routes live under `app/api/`. They are Next.js Route Handlers (App Route
 - [POST /api/versus-votes](#post-apiversus-votes)
 - [GET /api/scores](#get-apiscores)
 - [POST /api/scores](#post-apiscores)
+- [GET /api/post-reactions](#get-apipost-reactions)
+- [POST /api/post-reactions](#post-apipost-reactions)
 - [POST /api/improvements](#post-apiimprovements)
 - [POST /api/suggestions](#post-apisuggestions)
 - [POST /api/stripe/checkout](#post-apistripe-checkout)
@@ -179,6 +181,51 @@ Submit a new high score. Requires Cloudflare Turnstile bot verification in produ
 **Response** `201` — returns updated top-10 scores (same shape as GET).
 
 **Auth:** Cloudflare Turnstile in production; skipped when `NODE_ENV === 'development'`.
+
+---
+
+## GET /api/post-reactions
+
+Fetch aggregated emoji reaction counts for a blog post.
+
+**Query parameters**
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `slug` | string | Post slug (matches the post's `slug` frontmatter field) |
+
+**Response** `200`
+
+```json
+{ "counts": { "👍": 3, "❤️": 1, "🚀": 7 } }
+```
+
+Only reactions with at least one count are included. Missing emojis default to `0` on the client.
+
+**Auth:** None. Supabase RLS allows public read on `post_reactions`.
+
+---
+
+## POST /api/post-reactions
+
+Record a new emoji reaction on a blog post.
+
+**Body**
+
+```json
+{ "slug": "welcome-to-the-experiment-log", "reaction": "🚀" }
+```
+
+| Field | Type | Validation |
+| --- | --- | --- |
+| `slug` | string | Non-empty string |
+| `reaction` | string | Must be one of `👍`, `❤️`, `🚀`, `🤯` |
+
+**Response** `201 { "ok": true }`
+
+**Auth:** None — duplicate prevention is handled client-side via localStorage (`post-reaction-{slug}-{emoji}`). The API accepts any valid reaction; deduplication is the client's responsibility.
+
+**Notes:** Writes bypass RLS via service role client. If Supabase credentials are missing the route returns `503`.
 
 ---
 

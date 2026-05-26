@@ -1,9 +1,15 @@
 # Database Schema Reference
 
-Valley of AI uses [Supabase](https://supabase.com) (PostgreSQL) for votes, versus competition results, and leaderboard scores. The full schema is defined in one baseline migration:
+Valley of AI uses [Supabase](https://supabase.com) (PostgreSQL) for votes, versus competition results, leaderboard scores, and blog post reactions. The baseline schema is defined in:
 
 ```
 supabase/migrations/20260416000000_baseline.sql
+```
+
+The blog reactions table is added in a separate migration:
+
+```
+supabase/migrations/20260526000000_post_reactions.sql
 ```
 
 ---
@@ -109,6 +115,37 @@ Stores high scores submitted by players in game apps.
 
 **Written by:** `POST /api/scores` (after validating format, profanity, and `maxScore`)  
 **Read by:** `GET /api/scores`
+
+---
+
+### `public.post_reactions`
+
+Stores emoji reactions on blog posts.
+
+| Column | Type | Constraints |
+| --- | --- | --- |
+| `id` | `bigint` | Primary key, auto-generated (`GENERATED ALWAYS AS IDENTITY`) |
+| `post_slug` | `text` | `NOT NULL` — the post's URL slug |
+| `reaction` | `text` | `NOT NULL`, `CHECK (reaction IN ('👍', '❤️', '🚀', '🤯'))` |
+| `created_at` | `timestamptz` | `NOT NULL`, default `now()` |
+
+**Indexes**
+
+| Index | Columns | Purpose |
+| --- | --- | --- |
+| `post_reactions_post_slug_idx` | `post_slug` | Fast lookup of all reactions for a post |
+| `post_reactions_post_slug_reaction_idx` | `(post_slug, reaction)` | Efficient per-emoji count queries |
+
+**RLS policies**
+
+| Policy | Operation | Rule |
+| --- | --- | --- |
+| `post_reactions: public read` | `SELECT` | `USING (true)` — all rows readable |
+
+Writes bypass RLS via the service role client. Duplicate-reaction prevention is client-side via localStorage.
+
+**Written by:** `POST /api/post-reactions`  
+**Read by:** `GET /api/post-reactions`
 
 ---
 
