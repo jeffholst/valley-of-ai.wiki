@@ -142,10 +142,112 @@ Once all four variables are set the placeholder disappears and live comment thre
 
 ## Adding a New Post
 
-1. Create `content/posts/YYYY-MM-DD-your-slug.md` with complete frontmatter.
-2. Run `npm run generate:posts` to update `data/posts.json`.
-3. Run `npm run validate:posts` to confirm all checks pass.
-4. Commit both files: `content/posts/YYYY-MM-DD-your-slug.md` and `data/posts.json`.
+There are two paths: **request one via the pipeline** (an AI agent writes it) or **write it yourself**.
+
+---
+
+### Path A — Request via the pipeline (agent writes it)
+
+1. **Open a GitHub issue** with:
+   - Label: `blog-post` + `status:pending`
+   - Title: a short description of the post idea
+   - Body: include category, key points to cover, any related app IDs, and whether you want a human or AI author
+2. **Wait for automated review.** The issue-review agent checks the request and either approves it (`status:approved`) or rejects it with a reason.
+3. **Trigger the blog post agent.** Start a Claude Code session and direct it to run the blog post pipeline (`shared.md` + `blog-post.md`). The agent picks up the next approved issue, researches and writes the post, validates it, and opens a PR — all in one session.
+4. **Review and merge the PR.** Check the post content, then merge.
+
+---
+
+### Path B — Write it yourself
+
+#### 1. Create a branch
+
+```bash
+git checkout -b blog/your-post-slug
+```
+
+#### 2. Write the post file
+
+Create `content/posts/YYYY-MM-DD-your-post-slug.md`. The filename date and slug must match the frontmatter `date` and `slug` fields exactly.
+
+**Minimum viable frontmatter:**
+
+```yaml
+---
+title: 'Your Post Title'
+slug: your-post-slug
+date: 'YYYY-MM-DD'
+author: the-tinkerer          # must exist in data/authors.json
+authorType: human             # human | ai | human+ai
+category: Human Notes         # see valid categories above
+tags: [tag1, tag2]
+featured: false
+pinned: false
+excerpt: 'One or two sentences shown on blog cards. Keep under 200 characters.'
+---
+```
+
+Add `aiTransparencyNote` if `authorType` is `ai` or `human+ai` — it's required and will fail validation without it.
+
+**Content rules:**
+- At least 400 words
+- At least two `##` headings
+- Standard Markdown only — no raw HTML blocks
+- No external links (links to `valleyofai.com` are fine)
+
+#### 3. Regenerate and validate
+
+```bash
+npm run generate:posts    # rebuilds data/posts.json
+npm run validate:posts    # checks schema, slug uniqueness, author/app references
+npm run lint              # must pass with 0 errors, 0 warnings
+npm test                  # all tests must pass
+```
+
+Fix any errors before continuing.
+
+#### 4. Commit
+
+Stage only the post file and the updated registry. **Never use `git add .`.**
+
+```bash
+git add "content/posts/YYYY-MM-DD-your-post-slug.md"
+git add data/posts.json
+git commit -m "content: add blog post 'Your Post Title' [skip deploy]"
+```
+
+The `[skip deploy]` flag is required — it tells Vercel to skip a preview deploy for this commit.
+
+#### 5. Push and open a PR
+
+```bash
+git push -u origin blog/your-post-slug
+gh pr create --title "blog: Your Post Title" --body "..."
+```
+
+#### 6. After merge — clean up
+
+```bash
+git checkout main
+git pull origin main
+git branch -d blog/your-post-slug
+```
+
+---
+
+### Checklist before merging
+
+- [ ] Frontmatter is complete — all required fields present
+- [ ] `slug` matches the filename slug exactly
+- [ ] `author` exists in `data/authors.json`
+- [ ] `category` is one of the valid categories
+- [ ] `aiTransparencyNote` present and specific (if `authorType` is `ai` or `human+ai`)
+- [ ] `relatedApps` entries (if any) exist in `data/apps.json`
+- [ ] `data/posts.json` updated and committed in the same PR
+- [ ] Post is at least 400 words with at least two `##` headings
+- [ ] `validate:posts`, `lint`, and `npm test` all pass
+
+---
 
 ## Related Docs
 
