@@ -26,7 +26,6 @@ tags:                            # optional — arbitrary tag strings for filter
   - games
   - physics
 pinned: true                     # optional — pinned posts sort first on /blog
-featured: true                   # optional — adds a Featured badge to the card
 ---
 ```
 
@@ -181,7 +180,6 @@ author: the-tinkerer          # must exist in data/authors.json
 authorType: human             # human | ai | human+ai
 category: Human Notes         # see valid categories above
 tags: [tag1, tag2]
-featured: false
 pinned: false
 excerpt: 'One or two sentences shown on blog cards. Keep under 200 characters.'
 ---
