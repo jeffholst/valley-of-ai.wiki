@@ -17,6 +17,7 @@ valley-of-ai/
 │   │   ├── improve/             # Improvement submission endpoints
 │   │   ├── leaderboard/         # Score submission and leaderboard reads
 │   │   ├── logs/                # Log viewing endpoints
+│   │   ├── blog-ideas/          # Blog idea submission (creates blog-post GitHub issue)
 │   │   ├── post-reactions/      # Blog post emoji reaction GET + POST
 │   │   ├── scores/              # Game score moderation / scoring helpers
 │   │   ├── stripe/              # Checkout and webhook handlers
@@ -26,6 +27,7 @@ valley-of-ai/
 │   ├── blog/                    # Blog routes
 │   │   ├── page.jsx             # Blog listing page (/blog)
 │   │   ├── [slug]/page.jsx      # Individual post page (/blog/[slug])
+│   │   ├── submit/page.jsx      # Blog idea submission form (/blog/submit)
 │   │   └── feed.xml/route.js    # RSS 2.0 feed (/blog/feed.xml)
 │   ├── improve/                 # Improvement form pages
 │   ├── leaderboard/             # Shared leaderboard UI route
@@ -76,6 +78,7 @@ valley-of-ai/
 │   └── lcov.info                # LCOV report
 ├── content/                     # Markdown content for the blog
 │   └── posts/                   # One .md file per post with YAML frontmatter
+│       └── logs/                # Per-post pipeline logs written by blog-post pipeline
 ├── data/                        # Committed registries and versus source data
 │   ├── apps.json                # Generated app registry from app metadata
 │   ├── authors.json             # Blog author definitions (id, name, type, avatar)
@@ -104,7 +107,8 @@ valley-of-ai/
 │       ├── shared.md
 │       ├── review.md
 │       ├── new-app.md
-│       └── improve.md
+│       ├── improve.md
+│       └── blog-post.md
 ├── public/                      # Static public assets served by Next.js
 │   ├── apps/                    # Synced copy of generated apps
 │   ├── logs/                    # Synced copy of JSONL logs
@@ -132,6 +136,7 @@ valley-of-ai/
 │       ├── retrieve-pending-issues.mjs      # Lists pending issues for review
 │       ├── select-app-improvement.mjs       # Chooses next improvement candidate
 │       ├── select-app-suggestion.mjs        # Chooses next new-app candidate
+│       ├── select-blog-suggestion.mjs       # Chooses next blog-post candidate (FIFO)
 │       └── lib/
 │           ├── issue-github-client.mjs      # Shared GitHub API helpers
 │           └── issue-selection-heuristics.mjs # Pure ranking and duplication helpers

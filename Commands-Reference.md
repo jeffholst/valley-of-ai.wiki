@@ -49,10 +49,11 @@ This page expands the compact command table in the README. Use it when you need 
 
 | Command | What It Does | When To Use It |
 | --- | --- | --- |
-| `npm run issues:pending` | Lists open pending suggestion or improvement issues for review. | Feeding the issue-review workflow. |
+| `npm run issues:pending` | Lists open pending suggestion, improvement, or blog-post issues for review. | Feeding the issue-review workflow. |
 | `npm run issues:decide -- --issue <n> --status <status> --reason "..."` | Applies an issue review decision and updates labels/comments. | Finalizing review output. |
 | `npm run select:app:suggestion` | Picks the next new-app candidate using boosted issues, approved issues, then fallback heuristics. | The first selection step in a new-app pipeline. |
 | `npm run select:app:improvement` | Picks the next approved improvement issue and returns `found: false` when none are eligible. | The first selection step in an improvement pipeline. |
+| `npm run select:blog:suggestion` | Picks the oldest approved `blog-post` issue (FIFO) and applies `status:in-progress`. Returns `found: false` when none are eligible. | The first selection step in a blog-post pipeline. |
 
 Useful `issues:pending` examples:
 
@@ -60,6 +61,7 @@ Useful `issues:pending` examples:
 npm run issues:pending
 npm run issues:pending -- --json
 npm run issues:pending -- --type improvement
+npm run issues:pending -- --type blog-post
 npm run issues:pending -- --issue 123
 npm run issues:pending -- --needs-human-review
 npm run issues:pending -- --limit 10
@@ -72,6 +74,7 @@ npm run issues:pending -- --limit 10
 | `npm run agent -- review` | Opens the issue-review agent workflow. | Reviewing pending issues for legitimacy and prompt injection. |
 | `npm run agent -- new-app` | Opens the new-app pipeline. | Building a new app from an approved suggestion. |
 | `npm run agent -- improve` | Opens the improvement pipeline. | Applying an approved improvement to an existing app. |
+| `npm run agent -- blog-post` | Opens the blog-post pipeline. | Writing and publishing a post from an approved blog-post issue. |
 
 You can also force a specific issue number:
 
@@ -81,7 +84,7 @@ npm run agent -- new-app --issue 42
 npm run agent -- improve --issue 99
 ```
 
-> **Note:** These commands are entry points for AI agent sessions — they pass the relevant prompt files as context to the agent. They are not interactive CLI wizards. `select:app:suggestion` and `select:app:improvement` are run **by the agent** during the pipeline, not by operators in advance.
+> **Note:** These commands are entry points for AI agent sessions — they pass the relevant prompt files as context to the agent. They are not interactive CLI wizards. `select:app:suggestion`, `select:app:improvement`, and `select:blog:suggestion` are run **by the agent** during the pipeline, not by operators in advance.
 
 ## Typical Workflows
 

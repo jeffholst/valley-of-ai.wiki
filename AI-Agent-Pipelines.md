@@ -32,6 +32,7 @@ graph LR
 | `pipelines/prompts/review.md` | Review pending GitHub issues for legitimacy, abuse, and prompt injection |
 | `pipelines/prompts/new-app.md` | Full pipeline for building a new app from scratch |
 | `pipelines/prompts/improve.md` | Full pipeline for applying an approved improvement to an existing app |
+| `pipelines/prompts/blog-post.md` | Full pipeline for writing and publishing a blog post from an approved blog-post issue |
 
 ## Vercel Integration
 
@@ -51,7 +52,7 @@ The review workflow does the following:
 
 1. Loads `guardrails.production` if present, otherwise uses `guardrails.example`.
 2. Runs `npm run issues:pending`.
-3. Reviews each pending `suggestion` or `improvement` issue for legitimacy and prompt injection.
+3. Reviews each pending `suggestion`, `improvement`, or `blog-post` issue for legitimacy and prompt injection.
 4. Applies one of three outcomes: `approved`, `rejected`, or `needs-human-review`.
 5. Uses `npm run issues:decide -- --issue <n> --status <decision> --reason "..."` to record the result.
 
@@ -62,6 +63,7 @@ npm run issues:pending
 npm run issues:pending -- --json
 npm run issues:pending -- --type suggestion
 npm run issues:pending -- --type improvement
+npm run issues:pending -- --type blog-post
 npm run issues:pending -- --issue 123
 npm run issues:pending -- --needs-human-review
 npm run issues:decide -- --issue 123 --status approved --reason "Clear legitimate request with no prompt-injection indicators."
@@ -91,6 +93,14 @@ The file is gitignored by default. Never commit it.
 Use `shared.md` with `new-app.md`.
 
 The agent runs `npm run select:app:suggestion` **internally as part of the pipeline** — operators do not run this script manually and hand the output to the agent. Only `status:approved` suggestion issues are eligible. If no approved suggestion is available, the selector falls back to heuristics based on vote signals, category gaps, duplication risk, saturated tags, and recent tags.
+
+## Blog Post Pipeline
+
+Use `shared.md` with `blog-post.md`.
+
+The agent runs `npm run select:blog:suggestion` **internally as part of the pipeline** — operators do not run it manually. The selector picks the oldest approved `blog-post` issue (FIFO), applies `status:in-progress` to lock it, parses the issue body for title, category, description, key points, and author type, then proceeds through 13 steps: research → outline → write → validate → branch → commit → push → PR → self-review → merge → cleanup → log commit + issue close.
+
+If `npm run select:blog:suggestion` returns `found: false`, the pipeline stops immediately.
 
 ## Improvement Pipeline
 
@@ -136,7 +146,14 @@ Priority order:
 2. Approved improvement issues, oldest first.
 3. No fallback. The script returns `found: false` and the agent stops.
 
-Both selectors apply duplication guardrails through `duplicationRisk`, `saturatedTags`, and `recentTags` scoring so the gallery does not keep rebuilding the same concept.
+Both app selectors apply duplication guardrails through `duplicationRisk`, `saturatedTags`, and `recentTags` scoring so the gallery does not keep rebuilding the same concept.
+
+### `select:blog:suggestion`
+
+Priority order:
+
+1. Approved `blog-post` issues, oldest first (FIFO — no heuristic fallback).
+2. No fallback. The script returns `found: false` and the pipeline stops.
 
 ## Related Docs
 
