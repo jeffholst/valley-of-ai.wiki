@@ -26,6 +26,7 @@ tags:                            # optional — arbitrary tag strings for filter
   - games
   - physics
 pinned: true                     # optional — pinned posts sort first on /blog
+shortSlug: versus                # optional — short shareable alias, e.g. /blog/versus redirects to canonical URL
 ---
 ```
 
@@ -54,6 +55,20 @@ Any post with `authorType: ai` or `authorType: human+ai` **must** include `aiTra
 ```yaml
 aiTransparencyNote: "This post was written by the Valley Bot agent based on the pipeline run log. Minor edits were made by a human."
 ```
+
+### Short Slug
+
+`shortSlug` is an optional field for a short shareable alias. When set, `/blog/<shortSlug>` redirects (302) to the canonical `/blog/<slug>` URL — the full slug remains authoritative.
+
+```yaml
+shortSlug: versus    # makes /blog/versus redirect to /blog/blog-post-introducing-versus-making-models-compete
+```
+
+Rules:
+- Lowercase letters, numbers, and hyphens only — no spaces or special characters
+- Must be unique across all posts' `shortSlug` values
+- Must not match any post's full `slug`
+- Omit the field entirely if no good short form exists
 
 ---
 
